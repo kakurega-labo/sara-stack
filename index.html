@@ -44,6 +44,20 @@ html,body{margin:0;height:100%;background:#2A211C;overflow:hidden;overscroll-beh
 
 #modeDlg .card{text-align:center}#modeDlg .big{width:100%;margin-top:6px}
 .mdesc{font-size:13px;font-weight:700;line-height:1.45;margin:6px 2px 10px;color:#5d4b3a}
+/* スクロールバー（ブランドメモ）：細い角丸のつまみだけ。上下の矢印・背景なし。
+   スクロールする所にポインタが乗ったときだけ、つまみがふわっと出る（色は border-color で受け渡して、なめらかに変える）。
+   Chrome などは scrollbar-color を書くと自前の見た目が効かなくなるので、scrollbar-color は Firefox だけに書く */
+.ov,#howDlg .card,#modeDlg .card,.dlg2 .card,.rkList{border-color:rgba(217,196,159,0);transition:border-color .35s}
+.ov:hover,#howDlg .card:hover,#modeDlg .card:hover,.dlg2 .card:hover,.rkList:hover{border-color:rgba(217,196,159,1)}
+.ov::-webkit-scrollbar,#howDlg .card::-webkit-scrollbar,#modeDlg .card::-webkit-scrollbar,.dlg2 .card::-webkit-scrollbar,.rkList::-webkit-scrollbar{width:6px;height:6px;background:transparent}
+.ov::-webkit-scrollbar-track,#howDlg .card::-webkit-scrollbar-track,#modeDlg .card::-webkit-scrollbar-track,.dlg2 .card::-webkit-scrollbar-track,.rkList::-webkit-scrollbar-track,.ov::-webkit-scrollbar-corner,#howDlg .card::-webkit-scrollbar-corner,#modeDlg .card::-webkit-scrollbar-corner,.dlg2 .card::-webkit-scrollbar-corner,.rkList::-webkit-scrollbar-corner{background:transparent}
+.ov::-webkit-scrollbar-thumb,#howDlg .card::-webkit-scrollbar-thumb,#modeDlg .card::-webkit-scrollbar-thumb,.dlg2 .card::-webkit-scrollbar-thumb,.rkList::-webkit-scrollbar-thumb{border-radius:3px;border-right:6px solid;border-color:inherit;background:transparent}
+.ov::-webkit-scrollbar-button,#howDlg .card::-webkit-scrollbar-button,#modeDlg .card::-webkit-scrollbar-button,.dlg2 .card::-webkit-scrollbar-button,.rkList::-webkit-scrollbar-button{display:none;width:0;height:0}
+@supports not selector(::-webkit-scrollbar){
+  .ov,#howDlg .card,#modeDlg .card,.dlg2 .card,.rkList{scrollbar-width:thin;scrollbar-color:transparent transparent}
+  .ov:hover,#howDlg .card:hover,#modeDlg .card:hover,.dlg2 .card:hover,.rkList:hover{scrollbar-color:#d9c49f transparent}
+}
+#howDlg .card,#modeDlg .card,.dlg2 .card{scrollbar-gutter:stable}
 /* ランキング */
 #res .rkb,.rkb{width:100%;max-width:340px;min-height:46px;font-size:18px;padding:6px 12px}
 .rkb small{font-size:13px;opacity:.85}
@@ -61,13 +75,7 @@ html,body{margin:0;height:100%;background:#2A211C;overflow:hidden;overscroll-beh
 .rkNone{flex:none;background:#fff;border:2px dashed #e0c9a4;border-radius:14px;padding:9px 12px;margin:2px 0 6px}
 .rkNone b{display:block;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:15px;margin-bottom:2px}
 .rkNone p{margin:0;font-size:13px;font-weight:700;color:#7a6650}
-.rkList{list-style:none;padding:0 4px 0 0;margin:4px 0 0;text-align:left;font-weight:700;font-size:14px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#d9c49f transparent}
-/* スクロールバー：細い角丸のつまみだけ。上下の矢印・背景なし。場所はいつも取っておく（出る・出ないでずれない） */
-.rkList::-webkit-scrollbar{width:6px}
-.rkList::-webkit-scrollbar-track{background:transparent}
-.rkList::-webkit-scrollbar-thumb{background:#d9c49f;border-radius:3px}
-.rkList::-webkit-scrollbar-button{display:none;width:0;height:0}
-.rkList::-webkit-scrollbar-corner{background:transparent}
+.rkList{list-style:none;padding:0;margin:4px 0 0;text-align:left;font-weight:700;font-size:14px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
 .rkList li{display:flex;gap:8px;padding:6px 8px;border-bottom:1px dashed #e3d2b0}
 .rkList li .n{width:2.2em;flex:none;color:#7a6650}.rkList li .nm{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkList li .c{flex:none}
 .rkList li.me{background:#fde3d8;border-radius:8px;border-bottom-color:transparent}
@@ -125,6 +133,16 @@ button:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
 .sub{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--sumi);background:transparent;border-radius:12px;padding:6px 14px;min-height:40px;color:var(--sumi);cursor:pointer}
 #copied{font-size:12px;color:#7a6650;margin:4px 0 0;white-space:pre-line}#copied:empty{display:none}
 .note{font-size:12px;color:#8b7860;margin:6px 0 0}
+/* スクロールバーのすき間をなくす（あとに書いて、前の padding などに勝たせる） */
+#howDlg .card,#modeDlg .card,.dlg2 .card{padding-right:10px} /* つまみの場所（6px）のぶん右の余白をへらし、左右の見た目の余白をそろえる */
+.rkList{margin-right:-6px} /* 一覧のつまみは、窓の右の余白の中に置く（行の幅は上の切り替えとそろう） */
+.ov{scrollbar-width:none}.ov::-webkit-scrollbar{width:0;height:0;display:none} /* 画面いっぱいのタイトル・結果は、つまみを出さない。指やホイールではスクロールできる */
+#howDlg .card::-webkit-scrollbar-track,#modeDlg .card::-webkit-scrollbar-track,.dlg2 .card::-webkit-scrollbar-track{margin:14px 0} /* 窓の角丸からつまみがはみ出さない */
+/* 窓（ポップアップ）が開いている間は、うしろの画面をスクロールさせない */
+#wrap.locked .ov{overflow:hidden}
+#howDlg .card,#modeDlg .card,.dlg2 .card,.rkList{overscroll-behavior:contain}
+#howDlg,#modeDlg,.dlg2{overscroll-behavior:contain;touch-action:none}
+#howDlg .card,#modeDlg .card,.dlg2 .card{touch-action:pan-y}
 </style>
 </head>
 <body>
@@ -727,6 +745,8 @@ function shareImage(){const c=document.createElement('canvas');c.width=1080;c.he
   x.fillStyle='#9a8670';x.font='700 26px "Zen Maru Gothic",sans-serif';x.fillText(G.kind==='tabe'?`積んだ ${G.placed}　${Math.floor(G.elapsed||0)}秒もった`:`積んだ ${G.placed}　落とした ${G.lost}　崩れた ${G.collapses}`,540,1318);
   return c}
 function shareText(){const cm=(G.record/PX_PER_CM).toFixed(1);return `食べたら積め！（${MODE_NAME[G.kind]}）で ${cm}cm 積んだ。${rank(+cm)}`}
+// 共有する文（Xの投稿画面・画像の共有で同じ）：1行目に記録、2行目にハッシュタグ、3行目に URL
+function fullShareText(){return shareText()+(HASHTAG?'\n#'+HASHTAG:'')+(SITE_URL?'\n'+SITE_URL:'')}
 function drawKinds(){for(const c of document.querySelectorAll('#rParts canvas')){const r=c.getBoundingClientRect();if(!r.width)continue;const d=Math.min(devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;
   const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);const id=c.dataset.id,t=T[id],hh=t.h+2,s=Math.min(.78,(r.width-4)/fwOf(id),(r.height-3)/hh);
   x.translate(r.width/2,r.height-2);x.scale(s,s);drawDish(x,id,0,0,0,LANE_IDS.indexOf(id))}}
@@ -791,6 +811,7 @@ $('#rkMode').addEventListener('click',e=>{const m=e.target.dataset.m;if(m&&m!==R
 $('#rkPer').addEventListener('click',e=>{const p=e.target.dataset.p;if(p&&p!==RK.period){RK.period=p;loadRank()}});
 rkDlg.addEventListener('click',e=>{if(e.target===rkDlg)closeRank()});$('#rkClose').addEventListener('click',closeRank);
 $('#rankBtn').addEventListener('click',()=>openRank(ls.get('tz_lastmode')||'oaiso'));
+
 // 結果画面の登録ボタン
 function rkBtnText(){const n=ls.get('tz_name');$('#rkBtn').innerHTML=G&&G.registered?'ランキングを見る':('ランキングに登録'+(n?' <small>（'+esc(n)+'）</small>':''))}
 function rkNote(h){$('#rkNote').innerHTML=h}
@@ -825,15 +846,18 @@ async function nameOk(){const v=[...$('#nameIn').value.normalize('NFKC').replace
   ls.set('tz_name',v);closeName();rkBtnText();if(nmMode==='register')register();else if(G&&!G.registered)rkResult()}
 $('#nameOk').addEventListener('click',nameOk);$('#nameIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nameOk()}});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!nmDlg.classList.contains('hide'))closeName();else if(!rkDlg.classList.contains('hide'))closeRank()});
+// 窓が開いているかを見張り、開いている間は #wrap に locked をつける（うしろの画面をスクロールさせない）
+{const wrap=$('#wrap'),upd=()=>wrap.classList.toggle('locked',!!wrap.querySelector('#howDlg:not(.hide),#modeDlg:not(.hide),.dlg2:not(.hide)'));
+  new MutationObserver(upd).observe(wrap,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});upd()}
 $('#toTitle').addEventListener('click',()=>{scene='title';G=null;$('#res').classList.add('hide');$('#title').classList.remove('hide');drawTitle()});
 $('#shareImg').addEventListener('click',async()=>{const btn=$('#shareImg'),say=m=>{btn.textContent=m;clearTimeout(btn._t);btn._t=setTimeout(()=>btn.textContent='画像を共有',1800)};
   try{await document.fonts.ready}catch(e){}
   shareImage().toBlob(async blob=>{if(!blob){say('作れませんでした');return}const f=new File([blob],'mou-hitosara.png',{type:'image/png'});
-    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:shareText()+(SITE_URL?' '+SITE_URL:'')});return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:fullShareText()});return}}catch(e){if(e&&e.name==='AbortError')return}
     // Claude の試作ページでは、保存は downloads の機能を通す（公開ページでは下のリンクで保存）
     try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:'mou-hitosara.png',data:blob});say('保存しました');return}}catch(e){if(e&&e.code==='declined')return;}
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mou-hitosara.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say('保存しました')},'image/png')});
-$('#shareX').addEventListener('click',()=>{const u=new URL('https://x.com/intent/post');u.searchParams.set('text',shareText());if(SITE_URL)u.searchParams.set('url',SITE_URL);if(HASHTAG)u.searchParams.set('hashtags',HASHTAG);window.open(u.toString(),'_blank','noopener')});
+$('#shareX').addEventListener('click',()=>{const u=new URL('https://x.com/intent/post');u.searchParams.set('text',fullShareText());window.open(u.toString(),'_blank','noopener')});
 if(document.fonts)document.fonts.ready.then(()=>{if(scene==='title')drawTitle()});
 resize();drawTitle();requestAnimationFrame(loop);
 window.__game={tallest:()=>tallestBody(),inTower:b=>inTower(b),GH,get G(){return G},get scene(){return scene},T,get TX(){return TX},toScreenY:h=>toScreenY(h),maxTop:()=>maxTop(),fits:id=>fits(id),laneOpen:()=>laneOpen(),dishes:()=>dishes(),bodyBox:b=>bodyBox(b),bodyTop:b=>bodyTop(b),PH,get LT(){return HUD_H},get PT(){return HUD_H+BAND}};
